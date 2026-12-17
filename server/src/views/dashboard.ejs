@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — ВелоМастерская</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="admin-brand" href="/">В <span>ВелоМастерская</span></a>
+    <div class="top-actions"><span>Вы вошли как <strong><%= username %></strong></span>
+      <form method="post" action="/admin/logout"><button class="outline" type="submit">Выйти</button></form>
+    </div>
+  </header>
+  <main class="admin-main">
+    <div class="page-title">
+      <div><p class="eyebrow">УПРАВЛЕНИЕ САЙТОМ</p><h1>Панель администратора</h1></div>
+      <a class="outline link-button" href="http://localhost:5173" target="_blank">Открыть сайт ↗</a>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">РАЗДЕЛ 01</p><h2>Добавить новость</h2></div></div>
+      <form class="form-grid" method="post" action="/admin/news">
+        <label>Заголовок<input name="title" maxlength="120" required placeholder="Например, Новая услуга"></label>
+        <label class="full">Текст новости<textarea name="text" rows="3" maxlength="2000" required placeholder="Напишите текст новости"></textarea></label>
+        <button class="primary" type="submit">Добавить новость</button>
+      </form>
+      <div class="item-list">
+        <% if (!news.length) { %><p class="muted">Новостей пока нет.</p><% } %>
+        <% news.forEach(item => { %>
+          <div class="item-row"><div><strong><%= item.title %></strong><p><%= item.text %></p><small><%= item.date %></small></div>
+            <form method="post" action="/admin/news/<%= item.id %>/delete" onsubmit="return confirm('Удалить новость?')"><button class="danger" type="submit">Удалить</button></form>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">РАЗДЕЛ 02</p><h2>Добавить фотографию</h2></div></div>
+      <form class="form-grid" method="post" action="/admin/gallery" enctype="multipart/form-data">
+        <label>Название<input name="title" maxlength="120" required placeholder="Например, Ремонт колеса"></label>
+        <label>Категория<select name="category" required><option value="Ремонт">Ремонт</option><option value="Обслуживание">Обслуживание</option></select></label>
+        <label class="full">Файл изображения<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG или WEBP, до 5 МБ.</small></label>
+        <button class="primary" type="submit">Загрузить фотографию</button>
+      </form>
+      <div class="admin-gallery">
+        <% if (!gallery.length) { %><p class="muted">Фотографий пока нет.</p><% } %>
+        <% gallery.forEach(item => { %>
+          <article class="admin-photo">
+            <img src="<%= item.image %>" alt="<%= item.title %>">
+            <strong><%= item.title %></strong><small><%= item.category %></small>
+            <form method="post" action="/admin/gallery/<%= item.id %>/delete" onsubmit="return confirm('Удалить фотографию?')"><button class="danger" type="submit">Удалить</button></form>
+          </article>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">РАЗДЕЛ 03</p><h2>Сообщения с сайта</h2></div><span class="count"><%= messages.length %></span></div>
+      <% if (!messages.length) { %><p class="muted">Сообщений пока нет.</p><% } %>
+      <% messages.forEach(item => { %>
+        <article class="message-card">
+          <div class="message-head"><strong><%= item.name %></strong><small><%= new Date(item.createdAt).toLocaleString("ru-RU") %></small></div>
+          <p><%= item.message %></p><small>Контакт: <%= item.contact %></small>
+        </article>
+      <% }) %>
+    </section>
+    <p class="admin-footnote">Данные хранятся в JSON-файлах на сервере.</p>
+  </main>
+</body>
+</html>

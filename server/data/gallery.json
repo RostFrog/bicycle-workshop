@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Проверка и настройка велосипеда",
+    "image": "/demo/bike-repair.svg",
+    "category": "Ремонт"
+  },
+  {
+    "id": 2,
+    "title": "Уход за трансмиссией",
+    "image": "/demo/bike-service.svg",
+    "category": "Обслуживание"
+  },
+  {
+    "id": 3,
+    "title": "Подготовка к поездке",
+    "image": "/demo/bike-road.svg",
+    "category": "Обслуживание"
+  }
+]

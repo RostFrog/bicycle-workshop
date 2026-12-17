@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#b9c9ad"/><stop offset="1" stop-color="#60775f"/></linearGradient></defs>
+<rect width="800" height="520" fill="url(#a)"/><circle cx="250" cy="340" r="115" fill="none" stroke="#1b2a21" stroke-width="13"/><circle cx="570" cy="340" r="115" fill="none" stroke="#1b2a21" stroke-width="13"/><path d="M250 340 360 180 455 340H250L410 245 570 340M360 180h75" fill="none" stroke="#263b2b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="360" cy="180" r="18" fill="#d0f078"/><text x="40" y="70" font-family="Arial" font-size="24" fill="#f7f8f2" letter-spacing="5">WORKSHOP / 01</text>
+</svg>

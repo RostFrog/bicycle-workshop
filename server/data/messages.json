@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Партиков Ростик",
+    "contact": "partikovrostik@gmail.com",
+    "message": "123123123",
+    "createdAt": "2026-12-17T19:26:53.670Z"
+  },
+  {
+    "id": 2,
+    "name": "123123",
+    "contact": "123123",
+    "message": "123123",
+    "createdAt": "2026-12-17T22:26:20.443Z"
+  }
+]
